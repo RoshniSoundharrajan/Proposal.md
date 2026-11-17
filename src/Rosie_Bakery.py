@@ -36,7 +36,7 @@ font = pygame.font.Font(None, 32)
 
 dialog_lines = [
     f"{player_name}: Hello! Welcome to Rosie's Bakery! What can I get you today?", 
-    f"Customer: Hi! I want to order a" {custom_order}, 
+    f"Customer: Hi! I want to order a {custom_order}", 
     f"({player_name} heads into the pantry to gather ingredients)"
 ]
 
