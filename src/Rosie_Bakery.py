@@ -1,10 +1,85 @@
 import random
+import pygame 
+import sys
 
-print ("Hello! Welcome to Rosie's Bakery, what can I get you today?")
-baked_items = ["brownie", "cookie", "muffin", "crossiant"]
+player_name= input ("Choose your name: ")
+
+pygame.init()
+screen = pygame.display.set_mode((800, 600))
+clock = pygame.time.Clock()
+
+
+baked_items = ["brownie", "cookie", "muffin", "croissant"]
 
 custom_order = random.choice(baked_items)
-print ("I want to order a"(custom_order))
+
+
+#list ingredients for items
+
+
+
+bakery = pygame.image.load("Bakery.png")
+player = pygame.image.load("player.png").convert_alpha()
+player_x = 350
+player_y = 250
+
+
+screen.blit(bakery, (0,0))
+screen.blit(player, (player_x, player_y))
+
+
+
+box_color = (20, 20, 25)
+border_color = (255, 255, 255)
+text_color = (255, 255, 255)
+font = pygame.font.Font(None, 32)
+
+dialog_lines = [
+    f"{player_name}: Hello! Welcome to Rosie's Bakery! What can I get you today?", 
+    f"Customer: Hi! I want to order a" {custom_order}, 
+    f"({player_name} heads into the pantry to gather ingredients)"
+]
+
+current_line = 0
+show_dialog = True
+dialog_rect = pygame.Rect(50, 420, 700, 140)
+
+def draw_dialog_box(surface, text):
+    pygame.draw.rect(surface, box_color, dialog_rect, border_radius = 10)
+    pygame.draw.rect(surface, border_color, dialog_rect, width = 3, border_radius = 10)
+
+    text_surface = font.render(text, True, text_color)
+    surface.blit(text_surface, (dialog_rect.x + 25, dialog_rect.y + 25))
+
+while True:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            pygame.quit()
+            sys.exit()
+            
+       
+        if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if show_dialog:
+                current_line += 1
+                if current_line >= len(dialog_lines):
+                    show_dialog = False 
+            else:
+                current_line = 0
+                show_dialog = True
+
+    if show_dialog:
+        draw_dialog_box(screen, dialog_lines[current_line])
+
+
+
+    pygame.display.flip()
+    clock.tick(60)
+
+
+
+
+
+
 
 
 
