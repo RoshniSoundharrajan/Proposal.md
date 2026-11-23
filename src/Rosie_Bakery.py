@@ -105,9 +105,17 @@ while True:
                 if current_line >= len(dialog_lines):
                     show_dialog = False 
             else:
-                current_line = 0
-                current_bg = bakery
-                show_dialog = True
+                for card in recipe_cards:
+                    if card["rect"].collidepoint(event.pos):
+                        if card["name"] == custom_order:
+                            feedback_text = (
+                                f"You picked the right recipe!"
+                                )
+                        else:
+                            feedback_text = (
+                                f"Wrong recipe. Try again."
+                            )
+
 
     if show_dialog:
         line_data = dialog_lines[current_line]
@@ -123,7 +131,9 @@ while True:
 
     if show_dialog:
         draw_dialog_box( screen, text_to_show)
-
+    else:
+        for card in recipe_cards:
+            screen.blit(card["img"], card["rect"])
 
 
     pygame.display.flip()
