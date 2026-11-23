@@ -47,7 +47,7 @@ recipe_cards = [
     },
     {
         "name": "Croissant",
-        "img": croissant_img,
+        "img": croissant_recipe,
         "rect": pygame.Rect(600, 180, 140, 180),
     },
 ]
