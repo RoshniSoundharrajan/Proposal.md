@@ -25,8 +25,6 @@ player_y = 250
 
 current_bg = bakery
 
-screen.blit(bakery, (0,0))
-screen.blit(player, (player_x, player_y))
 
 
 
@@ -81,6 +79,8 @@ while True:
 
         else:
             text_to_show = line_data
+    screen.blit(current_bg, (0,0))
+    screen.blit(player, (player_x, player_y))
 
     if show_dialog:
         draw_dialog_box( screen, text_to_show)
