@@ -41,7 +41,7 @@ recipe_cards = [
         "rect": pygame.Rect(240, 180, 140, 180)
     },
     {
-        "name": "Muffin"
+        "name": "Muffin",
         "img": muffin_recipe,
         "rect": pygame.Rect(420, 180, 140, 180)
     },
@@ -51,11 +51,6 @@ recipe_cards = [
         "rect": pygame.Rect(600, 180, 140, 180),
     },
 ]
-
-
-
-
-
 
 
 
