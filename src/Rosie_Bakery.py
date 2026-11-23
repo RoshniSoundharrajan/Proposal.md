@@ -13,12 +13,12 @@ baked_items = ["brownie", "cookie", "muffin", "croissant"]
 
 custom_order = random.choice(baked_items)
 
-
-#list ingredients for items
+brownie_ingredients= [""]
 
 
 
 bakery = pygame.image.load("Bakery.png")
+pantry = pygame.image.load("Pantry.png").convert()
 player = pygame.image.load("player.png").convert_alpha()
 player_x = 350
 player_y = 250
@@ -37,6 +37,7 @@ font = pygame.font.Font(None, 32)
 dialog_lines = [
     f"{player_name}: Hello! Welcome to Rosie's Bakery! What can I get you today?", 
     f"Customer: Hi! I want to order a {custom_order}", 
+    f"{player_name}: Coming right up!",
     f"({player_name} heads into the pantry to gather ingredients)"
 ]
 
