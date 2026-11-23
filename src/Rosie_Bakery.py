@@ -13,7 +13,23 @@ baked_items = ["brownie", "cookie", "muffin", "croissant"]
 
 custom_order = random.choice(baked_items)
 
-brownie_ingredients= [""]
+brownie_recipe = pygame.transform.scale(
+    pygame.image.load("brownie_recipe.png").convert_alpha(), (100,100)
+)
+
+cookie_recipe = pygame.transform.scale(
+    pygame.image.load("cookie_recipe.png").convert_alpha(), (100,100)
+ )
+
+muffin_recipe = pygame.transform.scale(
+    pygame.image.load("muffin_recipe.png").convert_alpha(), (100,100)
+ )
+
+croissant_recipe = pygame.transform.scale(
+    pygame.image.load("croissant_recipe.png").convert_alpha(), (100,100)
+ )
+
+recipe_cards = []
 
 
 
