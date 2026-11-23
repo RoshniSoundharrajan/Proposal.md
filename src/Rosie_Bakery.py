@@ -73,7 +73,17 @@ while True:
                 show_dialog = True
 
     if show_dialog:
-        draw_dialog_box(screen, dialog_lines[current_line])
+        line_data = dialog_lines[current_line]
+
+        if isinstance(line_data, dict):
+            current_bg = line_data["bg"] 
+            text_to_show = line_data["text"]
+
+        else:
+            text_to_show = line_data
+
+    if show_dialog:
+        draw_dialog_box( screen, text_to_sjow)
 
 
 
