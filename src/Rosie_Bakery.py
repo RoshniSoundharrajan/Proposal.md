@@ -83,7 +83,7 @@ while True:
             text_to_show = line_data
 
     if show_dialog:
-        draw_dialog_box( screen, text_to_sjow)
+        draw_dialog_box( screen, text_to_show)
 
 
 
