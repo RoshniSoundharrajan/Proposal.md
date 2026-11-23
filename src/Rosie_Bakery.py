@@ -40,6 +40,7 @@ dialog_lines = [
     { "text": f"({player_name} heads into the pantry to gather ingredients)",
      "bg": pantry,
     },
+    f"{player_name}: I'll need to pick the right recipe!",
 ]
 
 current_line = 0
