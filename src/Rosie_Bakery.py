@@ -57,7 +57,6 @@ recipe_cards = [
 
 
 
-]
 
 
 
