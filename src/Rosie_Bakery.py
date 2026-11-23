@@ -29,7 +29,35 @@ croissant_recipe = pygame.transform.scale(
     pygame.image.load("croissant_recipe.png").convert_alpha(), (100,100)
  )
 
-recipe_cards = []
+recipe_cards = [
+    {
+        "name": "Brownie",
+        "img": brownie_recipe,
+        "rect": pygame.Rect(60, 180, 140, 180),
+    },
+    {
+        "name": "Cookie",
+        "img": cookie_recipe,
+        "rect": pygame.Rect(240, 180, 140, 180)
+    },
+    {
+        "name": "Muffin"
+        "img": muffin_recipe,
+        "rect": pygame.Rect(420, 180, 140, 180)
+    },
+    {
+        "name": "Croissant",
+        "img": croissant_img,
+        "rect": pygame.Rect(600, 180, 140, 180),
+    },
+]
+
+
+
+
+
+
+]
 
 
 
