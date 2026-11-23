@@ -23,6 +23,7 @@ player = pygame.image.load("player.png").convert_alpha()
 player_x = 350
 player_y = 250
 
+current_bg = bakery
 
 screen.blit(bakery, (0,0))
 screen.blit(player, (player_x, player_y))
