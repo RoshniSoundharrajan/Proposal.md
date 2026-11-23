@@ -69,6 +69,7 @@ while True:
                     show_dialog = False 
             else:
                 current_line = 0
+                current_bg = bakery
                 show_dialog = True
 
     if show_dialog:
