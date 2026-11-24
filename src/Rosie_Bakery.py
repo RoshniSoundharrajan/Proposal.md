@@ -31,22 +31,22 @@ croissant_recipe = pygame.transform.scale(
 
 recipe_cards = [
     {
-        "name": "Brownie",
+        "name": "brownie",
         "img": brownie_recipe,
         "rect": pygame.Rect(60, 180, 140, 180),
     },
     {
-        "name": "Cookie",
+        "name": "cookie",
         "img": cookie_recipe,
         "rect": pygame.Rect(240, 180, 140, 180)
     },
     {
-        "name": "Muffin",
+        "name": "muffin",
         "img": muffin_recipe,
         "rect": pygame.Rect(420, 180, 140, 180)
     },
     {
-        "name": "Croissant",
+        "name": "croissant",
         "img": croissant_recipe,
         "rect": pygame.Rect(600, 180, 140, 180),
     },
