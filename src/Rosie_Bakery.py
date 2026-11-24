@@ -139,7 +139,8 @@ while True:
     if show_dialog:
         draw_dialog_box( screen, text_to_show)
 
-    elif selected_recipe is None:
+    else:
+        if selected_recipe is None:
         for card in recipe_cards:
             screen.blit(card["img"], card["rect"])
         else:
