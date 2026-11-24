@@ -13,7 +13,7 @@ border_color = (255, 255, 255)
 text_color = (255, 255, 255)
 font = pygame.font.Font(None, 32)
 
-bakery = pygame.image.load("Bakery.png")
+bakery = pygame.image.load("Bakery.png").convert()
 pantry = pygame.image.load("Pantry.png").convert()
 player = pygame.image.load("player.png").convert_alpha()
 player_pos = (350, 250)
