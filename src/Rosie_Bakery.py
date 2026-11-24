@@ -32,7 +32,7 @@ for index, item in enumerate(baked_items):
     recipe_cards.append({
         "name": item,
         "img": scaled_img,
-        "rect": pygame.Rect(x_pos, 180, 140, 140),
+        "rect": pygame.Rect(x_pos, 180, 160, 160),
     })
 
 
