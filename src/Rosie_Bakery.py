@@ -28,7 +28,7 @@ recipe_cards = []
 for index, item in enumerate(baked_items):
     recipe_img = pygame.image.load(f"{item}_recipe.png").convert_alpha()
     scaled_img = pygame.transform.scale(recipe_img, (160,160))
-    x_pos = 60 (index * 180)
+    x_pos = 60 + (index * 180)
     recipe_cards.append({
         "name": item,
         "img": scaled_img,
@@ -63,6 +63,19 @@ def draw_dialog_box(surface, text):
 
     text_surface = font.render(text, True, text_color)
     surface.blit(text_surface, (dialog_rect.x + 25, dialog_rect.y + 25))
+
+def draw_recipes(surface, cards, chosen_card, alpha):
+    if chosen_card is None:
+        for card in cards:
+            surface.blit(card["img"], card["rect"])
+    else:
+        if alpha > 0:
+            for card in cards:
+                if card != chosen_card:
+                    fading_img = card["img"].copy()
+                    fading_img.set_alpha(alpha)
+                    surface.blit(fading_img, card["rect"])
+        surface.blit(chosen_card["img"], chosen_card["rect"])
 
 
 
@@ -103,6 +116,8 @@ while True:
 
         else:
             text_to_show = line_data
+
+
     screen.blit(current_bg, (0,0))
     screen.blit(player, (player_x, player_y))
 
@@ -125,6 +140,7 @@ while True:
             screen.blit(selected_recipe["img"], selected_recipe["rect"])
 
     
+        draw_recipes(screen, recipe_cards, selected_recipe, fade_alpha)
         draw_dialog_box(screen, feedback_text)
 
 
