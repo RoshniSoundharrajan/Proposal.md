@@ -119,7 +119,7 @@ while True:
 
 
     screen.blit(current_bg, (0,0))
-    screen.blit(player, (player_x, player_y))
+    screen.blit(player, player_pos)
 
     if show_dialog:
         draw_dialog_box( screen, text_to_show)
