@@ -141,8 +141,8 @@ while True:
 
     else:
         if selected_recipe is None:
-        for card in recipe_cards:
-            screen.blit(card["img"], card["rect"])
+            for card in recipe_cards:
+                screen.blit(card["img"], card["rect"])
         else:
             if fade_alpha > 0:
                 fade_alpha = max(0, fade_alpha-5)
