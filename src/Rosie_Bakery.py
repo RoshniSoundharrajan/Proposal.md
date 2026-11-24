@@ -13,6 +13,15 @@ border_color = (255, 255, 255)
 text_color = (255, 255, 255)
 font = pygame.font.Font(None, 32)
 
+bakery = pygame.image.load("Bakery.png")
+pantry = pygame.image.load("Pantry.png").convert()
+player = pygame.image.load("player.png").convert_alpha()
+player_x = 350
+player_y = 250
+
+current_bg = bakery
+
+
 
 
 
@@ -64,13 +73,7 @@ recipe_cards = [
 
 
 
-bakery = pygame.image.load("Bakery.png")
-pantry = pygame.image.load("Pantry.png").convert()
-player = pygame.image.load("player.png").convert_alpha()
-player_x = 350
-player_y = 250
 
-current_bg = bakery
 
 
 dialog_lines = [
