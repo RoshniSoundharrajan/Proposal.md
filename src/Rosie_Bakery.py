@@ -123,22 +123,10 @@ while True:
 
     if show_dialog:
         draw_dialog_box( screen, text_to_show)
-
+        
     else:
-        if selected_recipe is None:
-            for card in recipe_cards:
-                screen.blit(card["img"], card["rect"])
-        else:
-            if fade_alpha > 0:
-                fade_alpha = max(0, fade_alpha-5)
-                for card in recipe_cards:
-                    if card != selected_recipe:
-                        fading_img = card["img"].copy()
-                        fading_img.set_alpha(fade_alpha)
-                        screen.blit(fading_img, card["rect"])
-
-            screen.blit(selected_recipe["img"], selected_recipe["rect"])
-
+        if selected_recipe is not None and fade_alpha > 0:
+            fade_alpha = max(0, fade_alpha - 5)
     
         draw_recipes(screen, recipe_cards, selected_recipe, fade_alpha)
         draw_dialog_box(screen, feedback_text)
