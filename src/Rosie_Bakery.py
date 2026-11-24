@@ -14,19 +14,19 @@ baked_items = ["brownie", "cookie", "muffin", "croissant"]
 custom_order = random.choice(baked_items)
 
 brownie_recipe = pygame.transform.scale(
-    pygame.image.load("brownie_recipe.png").convert_alpha(), (100,100)
+    pygame.image.load("brownie_recipe.png").convert_alpha(), (140,140)
 )
 
 cookie_recipe = pygame.transform.scale(
-    pygame.image.load("cookie_recipe.png").convert_alpha(), (100,100)
+    pygame.image.load("cookie_recipe.png").convert_alpha(), (140,140)
  )
 
 muffin_recipe = pygame.transform.scale(
-    pygame.image.load("muffin_recipe.png").convert_alpha(), (100,100)
+    pygame.image.load("muffin_recipe.png").convert_alpha(), (140,140)
  )
 
 croissant_recipe = pygame.transform.scale(
-    pygame.image.load("croissant_recipe.png").convert_alpha(), (100,100)
+    pygame.image.load("croissant_recipe.png").convert_alpha(), (140,140)
  )
 
 recipe_cards = [
@@ -93,6 +93,8 @@ def draw_dialog_box(surface, text):
     surface.blit(text_surface, (dialog_rect.x + 25, dialog_rect.y + 25))
 
 feedback_text = "Click the correct recipe."
+
+
 
 while True:
     for event in pygame.event.get():
