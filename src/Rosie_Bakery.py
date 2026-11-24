@@ -16,8 +16,7 @@ font = pygame.font.Font(None, 32)
 bakery = pygame.image.load("Bakery.png")
 pantry = pygame.image.load("Pantry.png").convert()
 player = pygame.image.load("player.png").convert_alpha()
-player_x = 350
-player_y = 250
+player_pos = (350, 250)
 
 current_bg = bakery
 
