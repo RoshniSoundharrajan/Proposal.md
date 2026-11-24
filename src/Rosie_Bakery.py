@@ -134,6 +134,7 @@ while True:
     else:
         for card in recipe_cards:
             screen.blit(card["img"], card["rect"])
+        draw_dialog_box(screen, feedback_text)
 
 
     pygame.display.flip()
