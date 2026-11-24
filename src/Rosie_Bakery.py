@@ -93,7 +93,8 @@ def draw_dialog_box(surface, text):
     surface.blit(text_surface, (dialog_rect.x + 25, dialog_rect.y + 25))
 
 feedback_text = "Click the correct recipe."
-
+selected_recipe = None
+fade_alpha = 255
 
 
 while True:
@@ -108,10 +109,12 @@ while True:
                 current_line += 1
                 if current_line >= len(dialog_lines):
                     show_dialog = False 
-            else:
+            elif selected_recipe is None:
                 for card in recipe_cards:
                     if card["rect"].collidepoint(event.pos):
                         if card["name"] == custom_order:
+                            selected_recipe = card
+                            selected_recipe["rect"].topleft = (40,40)
                             feedback_text = (
                                 f"You picked the right recipe!"
                                 )
