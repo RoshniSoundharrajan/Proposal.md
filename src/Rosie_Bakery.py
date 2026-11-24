@@ -69,7 +69,7 @@ current_bg = bakery
 box_color = (20, 20, 25)
 border_color = (255, 255, 255)
 text_color = (255, 255, 255)
-font = pygame.font.Font(None, 32)
+font = pygame.font.Font("Caveat", 32)
 
 dialog_lines = [
     f"{player_name}: Hello! Welcome to Rosie's Bakery! What can I get you today?", 
