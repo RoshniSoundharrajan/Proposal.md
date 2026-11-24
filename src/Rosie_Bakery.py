@@ -18,7 +18,6 @@ pantry = pygame.image.load("Pantry.png").convert()
 player = pygame.image.load("player.png").convert_alpha()
 player_pos = (350, 250)
 
-current_bg = bakery
 
 baked_items = ["brownie", "cookie", "muffin", "croissant"]
 custom_order = random.choice(baked_items)
@@ -38,12 +37,6 @@ for index, item in enumerate(baked_items):
 
 
 
-
-
-
-
-
-
 dialog_lines = [
     f"{player_name}: Hello! Welcome to Rosie's Bakery! What can I get you"
     " today?", 
@@ -55,9 +48,14 @@ dialog_lines = [
     f"{player_name}: I'll need to pick the right recipe!",
 ]
 
+dialog_rect = pygame.Rect(50, 420, 700, 140)
 current_line = 0
 show_dialog = True
-dialog_rect = pygame.Rect(50, 420, 700, 140)
+current_bg = bakery
+feedback_text = "Click the correct recipe."
+selected_recipe = None
+fade_alpha = 255
+
 
 def draw_dialog_box(surface, text):
     pygame.draw.rect(surface, box_color, dialog_rect, border_radius = 10)
@@ -66,9 +64,7 @@ def draw_dialog_box(surface, text):
     text_surface = font.render(text, True, text_color)
     surface.blit(text_surface, (dialog_rect.x + 25, dialog_rect.y + 25))
 
-feedback_text = "Click the correct recipe."
-selected_recipe = None
-fade_alpha = 255
+
 
 
 while True:
