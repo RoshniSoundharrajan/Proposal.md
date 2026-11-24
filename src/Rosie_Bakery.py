@@ -45,7 +45,8 @@ for index, item in enumerate(baked_items):
 
 
 dialog_lines = [
-    f"{player_name}: Hello! Welcome to Rosie's Bakery! What can I get you today?", 
+    f"{player_name}: Hello! Welcome to Rosie's Bakery! What can I get you"
+    " today?", 
     f"Customer: Hi! I want to order a {custom_order}", 
     f"{player_name}: Coming right up!",
     { "text": f"({player_name} heads into the pantry to gather ingredients)",
