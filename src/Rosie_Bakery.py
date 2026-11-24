@@ -92,6 +92,8 @@ def draw_dialog_box(surface, text):
     text_surface = font.render(text, True, text_color)
     surface.blit(text_surface, (dialog_rect.x + 25, dialog_rect.y + 25))
 
+feedback_text = "Click the correct recipe."
+
 while True:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
