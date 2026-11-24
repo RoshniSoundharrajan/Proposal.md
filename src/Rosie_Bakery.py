@@ -20,54 +20,23 @@ player_pos = (350, 250)
 
 current_bg = bakery
 
-
-
-
-
-
-
 baked_items = ["brownie", "cookie", "muffin", "croissant"]
-
 custom_order = random.choice(baked_items)
 
-brownie_recipe = pygame.transform.scale(
-    pygame.image.load("brownie_recipe.png").convert_alpha(), (140,140)
-)
 
-cookie_recipe = pygame.transform.scale(
-    pygame.image.load("cookie_recipe.png").convert_alpha(), (140,140)
- )
 
-muffin_recipe = pygame.transform.scale(
-    pygame.image.load("muffin_recipe.png").convert_alpha(), (140,140)
- )
+recipe_cards = []
+for index, item in enumerate(baked_items):
+    recipe_img = pygame.image.load(f"{item}_recipe.png").convert_alpha()
+    scaled_img = pygame.transform.scale(recipe_img, (160,160))
+    x_pos = 60 (index * 180)
+    recipe_cards.append({
+        "name": item,
+        "img": scaled_img,
+        "rect": pygame.Rect(x_pos, 180, 140, 140),
+    })
 
-croissant_recipe = pygame.transform.scale(
-    pygame.image.load("croissant_recipe.png").convert_alpha(), (140,140)
- )
 
-recipe_cards = [
-    {
-        "name": "brownie",
-        "img": brownie_recipe,
-        "rect": pygame.Rect(60, 180, 140, 180),
-    },
-    {
-        "name": "cookie",
-        "img": cookie_recipe,
-        "rect": pygame.Rect(240, 180, 140, 180)
-    },
-    {
-        "name": "muffin",
-        "img": muffin_recipe,
-        "rect": pygame.Rect(420, 180, 140, 180)
-    },
-    {
-        "name": "croissant",
-        "img": croissant_recipe,
-        "rect": pygame.Rect(600, 180, 140, 180),
-    },
-]
 
 
 
