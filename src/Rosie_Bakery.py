@@ -20,6 +20,14 @@ player_pos = (350, 250)
 
 
 baked_items = ["brownie", "cookie", "muffin", "croissant"]
+
+ingredients = {
+    "brownie": ["butter", "sugar", "eggs", "flour", "cocoa powder"],
+    "cookie":["butter", "sugar", "flour", "chocolate chips"],
+    "muffin": ["flour", "sugar", "eggs", "chocolate chips", "milk"],
+    "croissant": ["flour", "butter", "yeast", "milk"],    
+}
+
 custom_order = random.choice(baked_items)
 
 
