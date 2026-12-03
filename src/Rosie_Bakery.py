@@ -103,7 +103,10 @@ def draw_recipes(surface, cards, chosen_card, alpha):
             card["img"].set_alpha(alpha)
             surface.blit(card["img"], card["rect"])
     
-
+def draw_pantry_items(surface, items, collected):
+    for item in items:
+        if item["name"] not in collected:
+            surface.blit(item["img"], item["rect"])
 
 
 
