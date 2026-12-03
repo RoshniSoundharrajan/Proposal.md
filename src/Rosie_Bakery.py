@@ -163,10 +163,14 @@ while True:
 
 
     screen.blit(current_bg, (0,0))
-    screen.blit(player, player_pos)
+    if current_bg == bakery:
+        screen.blit(player, player_pos)
 
-    if show_dialog:
-        draw_dialog_box( screen, text_to_show)
+    if game_stage == "dialog":
+        line_data = dialog_lines[current_line]
+        text_to_show = line_data["text"] if isinstance(line_data, dict) else line_data
+        draw_dialog_box(screen, text_to_show)
+   
         
     else:
         if selected_recipe is not None and fade_alpha > 0:
