@@ -44,6 +44,14 @@ for index, item in enumerate(baked_items):
     })
 
 
+all_ingredients = [
+    "flour", "sugar", "butter", "eggs", "milk",
+    "cocoa", "chocolate chips", "yeast"
+]
+
+
+
+
 
 dialog_lines = [
     f"{player_name}: Hello! Welcome to Rosie's Bakery! What can I get you"
