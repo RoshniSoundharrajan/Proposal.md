@@ -6,7 +6,7 @@ import textwrap
 player_name= input ("Choose your name: ")
 
 pygame.init()
-screen = pygame.display.set_mode((1920, 1080))
+screen = pygame.display.set_mode((1920, 1080),  pygame.SCALED)
 clock = pygame.time.Clock()
 
 box_color = (20, 20, 25)
@@ -94,7 +94,7 @@ fade_alpha = 255
 def draw_dialog_box(surface, text):
     pygame.draw.rect(surface, box_color, dialog_rect, border_radius = 10)
     pygame.draw.rect(surface, border_color, dialog_rect, width = 3, border_radius = 10)
-    lines = textwrap.wrap(text, width=58)
+    lines = textwrap.wrap(text, width=70)
 
     for i, line in enumerate(lines):
         text_surface = font.render(line, True, text_color)
@@ -138,7 +138,7 @@ while running:
                     if card["rect"].collidepoint(event.pos):
                         if card["name"] == custom_order:
                             selected_recipe = card
-                            selected_recipe["rect"].topleft = (40,40)
+                            selected_recipe["rect"].topleft = (160, 5)
                             items_list = ", ".join(ingredients[custom_order])
                             game_stage = "gather_ingredients"
                             feedback_text = (
