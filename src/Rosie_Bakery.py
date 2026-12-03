@@ -38,7 +38,7 @@ collected_ingredients = []
 recipe_cards = []
 for index, item in enumerate(baked_items):
     recipe_img = pygame.image.load(f"{item}_recipe.png").convert_alpha()
-    scaled_img = pygame.transform.scale(recipe_img, (160,160))
+    scaled_img = pygame.transform.scale(recipe_img, (260, 260))
     x_pos = 60 + (index * 180)
     recipe_cards.append({
         "name": item,
