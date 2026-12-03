@@ -135,7 +135,7 @@ while running:
                     if card["rect"].collidepoint(event.pos):
                         if card["name"] == custom_order:
                             selected_recipe = card
-                            selected_recipe["rect"].topleft = (120, 150)
+                            selected_recipe["rect"].topleft = (200, 150)
                             items_list = ", ".join(ingredients[custom_order])
                             game_stage = "gather_ingredients"
                             feedback_text = (
