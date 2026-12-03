@@ -152,15 +152,14 @@ while True:
                         else:
                             feedback_text = f"You don't need {item['name'].replace('_', ' ')} for a {custom_order}."
 
-    if show_dialog:
-        line_data = dialog_lines[current_line]
 
-        if isinstance(line_data, dict):
-            current_bg = line_data["bg"] 
-            text_to_show = line_data["text"]
 
-        else:
-            text_to_show = line_data
+    if selected_recipe is not None and fade_alpha > 0:
+        fade_alpha = max(0, fade_alpha - 15)
+
+
+
+ 
 
 
     screen.blit(current_bg, (0,0))
