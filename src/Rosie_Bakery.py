@@ -179,10 +179,9 @@ while running:
 
     elif game_stage == "gather_ingredients":  
         draw_recipes(screen, recipe_cards, selected_recipe, fade_alpha)
-        if fade_alpha > 0:
-            draw_recipes(screen, recipe_cards, selected_recipe, fade_alpha)
-        else:
+        if fade_alpha == 0:
             draw_pantry_items(screen, pantry_items, collected_ingredients)
+
 
 
     elif game_stage == "done":
