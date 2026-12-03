@@ -102,10 +102,7 @@ def draw_dialog_box(surface, text):
 
 def draw_recipes(surface, cards, chosen_card, alpha):
     for card in cards:
-        if chosen_card is None:
-            surface.blit(card["img"], card["rect"])
-        elif card == chosen_card:
-            card["img"].set_alpha(255)
+        if chosen_card is None or card == chosen_card:
             surface.blit(card["img"], card["rect"])
         elif alpha > 0:
             card["img"].set_alpha(alpha)
