@@ -66,7 +66,7 @@ for index, ingredient_name in enumerate(all_ingredients):
     pantry_items.append({
         "name": ingredient_name,
         "img": ingredient_scale,
-        "rect": pygame.Rect(x_pos, y_pos, 160, 160),
+        "rect": pygame.Rect(x_pos, y_pos, 200, 200)
     })
 
 
