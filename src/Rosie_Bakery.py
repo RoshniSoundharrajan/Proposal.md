@@ -148,7 +148,7 @@ while running:
                     if item["rect"].collidepoint(event.pos) and item["name"] not in collected_ingredients:
                         if item["name"] in needed_ingredients:
                             collected_ingredients.append(item["name"])
-                            feedback_text = f"You got the {item[ "name"]}
+                            feedback_text = f"You got the {item[ "name"]}."
                             if len(collected_ingredients) == len(needed_ingredients):
                                 game_stage = "done"
                                 feedback_text = f"Now lets bake the {custom_order}!"
