@@ -182,12 +182,8 @@ while True:
                 draw_pantry_items(screen, pantry_items, collected_ingredients)
 
 
-    else:
-        if selected_recipe is not None and fade_alpha > 0:
-            fade_alpha = max(0, fade_alpha - 5)
-    
-        draw_recipes(screen, recipe_cards, selected_recipe, fade_alpha)
-        draw_dialog_box(screen, feedback_text)
+    elif game_stage == "done":
+        draw_dialog_box(screen, feedback_text, "Here's your order!")
 
 
     pygame.display.flip()
