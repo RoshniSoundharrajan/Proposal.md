@@ -76,6 +76,7 @@ dialog_lines = [
      "bg": pantry,
     },
     f"{player_name}: I'll need to pick the right recipe!",
+    f" {player_name}: Now lets grab the right ingredients!",
 ]
 
 dialog_rect = pygame.Rect(50, 420, 700, 140)
