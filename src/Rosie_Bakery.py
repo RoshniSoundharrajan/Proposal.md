@@ -17,7 +17,7 @@ bakery = pygame.image.load("Bakery.png").convert()
 bakery = pygame.transform.scale(bakery, (1920, 1080))
 pantry = pygame.image.load("Pantry.png").convert()
 player = pygame.image.load("player.png").convert_alpha()
-player_pos = (350, 250)
+player_pos = (960, 540)
 
 
 baked_items = ["brownie", "cookie", "muffin", "croissant"]
