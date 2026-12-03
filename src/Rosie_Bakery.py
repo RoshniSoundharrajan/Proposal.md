@@ -11,7 +11,7 @@ clock = pygame.time.Clock()
 box_color = (20, 20, 25)
 border_color = (255, 255, 255)
 text_color = (255, 255, 255)
-font = pygame.font.Font(None, 32)
+font = pygame.font.Font(None, 50)
 
 bakery = pygame.image.load("Bakery.png").convert()
 bakery = pygame.transform.scale(bakery, (1920, 1080))
