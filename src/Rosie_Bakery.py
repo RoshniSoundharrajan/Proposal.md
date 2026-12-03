@@ -5,7 +5,7 @@ import sys
 player_name= input ("Choose your name: ")
 
 pygame.init()
-screen = pygame.display.set_mode((800, 600))
+screen = pygame.display.set_mode((1920, 1080))
 clock = pygame.time.Clock()
 
 box_color = (20, 20, 25)
