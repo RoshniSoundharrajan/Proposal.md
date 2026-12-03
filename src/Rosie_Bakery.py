@@ -64,7 +64,7 @@ for index, ingredient_name in enumerate(all_ingredients):
     })
 
 
-
+game_stage = "dialog"
 dialog_lines = [
     f"{player_name}: Hello! Welcome to Rosie's Bakery! What can I get you"
     " today?", 
