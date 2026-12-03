@@ -1,6 +1,7 @@
 import random
 import pygame 
 import sys
+import textwrap
 
 player_name= input ("Choose your name: ")
 
@@ -25,8 +26,7 @@ player_pos = (710, 140)
 baked_items = ["brownie", "cookie", "muffin", "croissant"]
 
 ingredients = {
-    "brownie": ["butter", "sugar", "eggs", "flour",
-                 "cocoa powder"],
+    "brownie": ["butter", "sugar", "eggs", "flour", "cocoa powder"],
     "cookie":["butter", "sugar", "flour", "chocolate chips"],
     "muffin": ["flour", "sugar", "eggs", "chocolate chips", "milk"],
     "croissant": ["flour", "butter", "yeast", "milk"],    
@@ -94,9 +94,11 @@ fade_alpha = 255
 def draw_dialog_box(surface, text):
     pygame.draw.rect(surface, box_color, dialog_rect, border_radius = 10)
     pygame.draw.rect(surface, border_color, dialog_rect, width = 3, border_radius = 10)
+    lines = textwrap.wrap(text, width=58)
 
-    text_surface = font.render(text, True, text_color)
-    surface.blit(text_surface, (dialog_rect.x + 25, dialog_rect.y + 25))
+    for i, line in enumerate(lines):
+        text_surface = font.render(line, True, text_color)
+        surface.blit(text_surface, (dialog_rect.x + 25, dialog_rect.y + 25 + (i * 45)))
 
 def draw_recipes(surface, cards, chosen_card, alpha):
     for card in cards:
