@@ -109,19 +109,22 @@ def draw_pantry_items(surface, items, collected):
             surface.blit(item["img"], item["rect"])
 
 
-
+running = True
 while True:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
-            pygame.quit()
-            sys.exit()
-            
-       
-        if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-            if show_dialog:
+            running = False
+
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if game_stage =="dialog":
                 current_line += 1
-                if current_line >= len(dialog_lines):
-                    show_dialog = False 
+                if current_line < len(dialog_lines):
+                    line_data = dialog_lines[current_line]
+                    if isinstance(line_data, dict):
+                        current_bg = line_data["bg"]
+                else:
+                    game_stage = "pick_recipe"
+          
             elif selected_recipe is None:
                 for card in recipe_cards:
                     if card["rect"].collidepoint(event.pos):
