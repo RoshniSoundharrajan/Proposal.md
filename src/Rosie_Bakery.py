@@ -49,7 +49,9 @@ all_ingredients = [
     "cocoa", "chocolate chips", "yeast"
 ]
 
-
+pantry_items = []
+for index, ingredient_name in enumerate(all_ingredients):
+    ingredient_img = pygame.image.load(f"{ingredient_name}.png").convert_alpha
 
 
 
