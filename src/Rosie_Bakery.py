@@ -106,8 +106,10 @@ while True:
                         if card["name"] == custom_order:
                             selected_recipe = card
                             selected_recipe["rect"].topleft = (40,40)
+                            items_list = ", ".join(ingredients[custom_order])
                             feedback_text = (
                                 f"You picked the right recipe!"
+                                f"Get the: {items_list}"
                                 )
                         else:
                             feedback_text = (
