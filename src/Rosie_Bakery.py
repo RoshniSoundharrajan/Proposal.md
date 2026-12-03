@@ -52,6 +52,9 @@ all_ingredients = [
 pantry_items = []
 for index, ingredient_name in enumerate(all_ingredients):
     ingredient_img = pygame.image.load(f"{ingredient_name}.png").convert_alpha
+    ingredient_scale = pygame.transform.scale(ingredient_img, (90,90))
+    col = index % 4
+    row = index // 4
 
 
 
