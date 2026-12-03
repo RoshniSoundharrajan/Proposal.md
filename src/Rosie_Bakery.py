@@ -178,6 +178,7 @@ while running:
         draw_dialog_box(screen, feedback_text)
 
     elif game_stage == "gather_ingredients":  
+        draw_recipes(screen, recipe_cards, selected_recipe, fade_alpha)
         if fade_alpha > 0:
             draw_recipes(screen, recipe_cards, selected_recipe, fade_alpha)
         else:
