@@ -170,8 +170,12 @@ while True:
         line_data = dialog_lines[current_line]
         text_to_show = line_data["text"] if isinstance(line_data, dict) else line_data
         draw_dialog_box(screen, text_to_show)
-   
-        
+
+    elif game_stage == "pick_recipe":
+        draw_recipes(screen, recipe_cards, selected_recipe, fade_alpha)
+        draw_dialog_box(screen, feedback_text)
+
+
     else:
         if selected_recipe is not None and fade_alpha > 0:
             fade_alpha = max(0, fade_alpha - 5)
