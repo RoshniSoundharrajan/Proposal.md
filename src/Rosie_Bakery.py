@@ -182,6 +182,7 @@ while running:
         draw_recipes(screen, recipe_cards, selected_recipe, fade_alpha)
         if fade_alpha == 0:
             draw_pantry_items(screen, pantry_items, collected_ingredients)
+        draw_dialog_box(screen, feedback_text, sub_feedback_text)
 
 
 
