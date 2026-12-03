@@ -79,7 +79,7 @@ dialog_lines = [
     f"{player_name}: I'll need to pick the right recipe!",
 ]
 
-dialog_rect = pygame.Rect(50, 420, 700, 140)
+dialog_rect = pygame.Rect(160, 820, 1600, 200)
 current_line = 0
 show_dialog = True
 current_bg = bakery
