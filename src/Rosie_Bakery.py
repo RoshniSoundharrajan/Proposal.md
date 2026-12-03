@@ -125,13 +125,14 @@ while True:
                 else:
                     game_stage = "pick_recipe"
           
-            elif selected_recipe is None:
+            elif game_stage == "pick_recipe":
                 for card in recipe_cards:
                     if card["rect"].collidepoint(event.pos):
                         if card["name"] == custom_order:
                             selected_recipe = card
                             selected_recipe["rect"].topleft = (40,40)
                             items_list = ", ".join(ingredients[custom_order])
+                            game_stage = "gather_ingredients"
                             feedback_text = (
                                 f"You picked the right recipe!"
                                 f"Get the: {items_list}"
