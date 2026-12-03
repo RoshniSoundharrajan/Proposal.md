@@ -46,7 +46,7 @@ for index, item in enumerate(baked_items):
 
 all_ingredients = [
     "flour", "sugar", "butter", "eggs", "milk",
-    "cocoa", "chocolate chips", "yeast"
+    "cocoa powder", "chocolate chips","yeast"
 ]
 
 pantry_items = []
