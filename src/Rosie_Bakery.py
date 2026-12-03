@@ -141,7 +141,16 @@ while True:
                             feedback_text = (
                                 f"Wrong recipe. Try again."
                             )
-
+            elif game_stage == "gather_ingredients":
+                for item in pantry_items:
+                    if item["rect"].collidepoint(event.pos) and item["name"] not in collected_ingredients:
+                        if item["name"] in needed_ingredients:
+                            collected_ingredients.append(item["name"])
+                            if len(collected_ingredients) == len(needed_ingredients):
+                                game_stage = "done"
+                                feedback_text = f"Now lets bake the {custom_order}!"
+                        else:
+                            feedback_text = f"You don't need {item['name'].replace('_', ' ')} for a {custom_order}."
 
     if show_dialog:
         line_data = dialog_lines[current_line]
