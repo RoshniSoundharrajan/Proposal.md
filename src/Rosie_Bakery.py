@@ -30,6 +30,8 @@ ingredients = {
 
 custom_order = random.choice(baked_items)
 
+needed_ingredients = ingredients[custom_order]
+collected_ingredients = []
 
 
 recipe_cards = []
