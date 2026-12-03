@@ -96,14 +96,13 @@ def draw_recipes(surface, cards, chosen_card, alpha):
     for card in cards:
         if chosen_card is None:
             surface.blit(card["img"], card["rect"])
-    else:
-        if alpha > 0:
-            for card in cards:
-                if card != chosen_card:
-                    fading_img = card["img"].copy()
-                    fading_img.set_alpha(alpha)
-                    surface.blit(fading_img, card["rect"])
-        surface.blit(chosen_card["img"], chosen_card["rect"])
+        elif card == chosen_card:
+            card["img"].set_alpha(255)
+            surface.blit(card["img"], card["rect"])
+        elif alpha > 0:
+            card["img"].set_alpha(alpha)
+            surface.blit(card["img"], card["rect"])
+    
 
 
 
