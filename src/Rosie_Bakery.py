@@ -18,7 +18,7 @@ bakery = pygame.transform.scale(bakery, (1920, 1080))
 pantry = pygame.image.load("Pantry.png").convert()
 pantry = pygame.transform.scale(pantry, (1920, 1080))
 player = pygame.image.load("player.png").convert_alpha()
-player = pygame.transform.scale(player, (500, 500))
+player = pygame.transform.scale(player, (500, 800))
 player_pos = (960, 540)
 
 
