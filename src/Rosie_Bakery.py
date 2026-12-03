@@ -186,7 +186,7 @@ while running:
 
 
     elif game_stage == "done":
-        draw_dialog_box(screen, feedback_text, "Here's your order!")
+        draw_dialog_box(screen, feedback_text)
 
 
     pygame.display.flip()
