@@ -166,7 +166,7 @@ while running:
                         else:
                             feedback_text = f"You don't need {item['name'].replace('_', ' ')} for a {custom_order}."
         
-            elif game_stage == "baking"
+            elif game_stage == "baking":
                  if pygame.time.get_ticks() - bake_start_time >= bake_duration:
                      game_stage = "done"
                      current_bg = bakery
