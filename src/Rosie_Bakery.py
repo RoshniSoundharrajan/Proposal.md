@@ -42,8 +42,7 @@ all_ingredients = [
 
 baked_images = {item: load_scaled(f"{item}_baked.png", (350, 350)) for item in baked_items}
 
-bake_start_time = 0
-bake_duration = 4000
+
 
 
 
@@ -101,8 +100,6 @@ def start_round():
     game_stage = "dialog"
 
 
-
-
 def draw_dialog_box(surface, text):
     pygame.draw.rect(surface, box_color, dialog_rect, border_radius = 10)
     pygame.draw.rect(surface, border_color, dialog_rect, width = 3, border_radius = 10)
@@ -125,6 +122,8 @@ def draw_pantry_items(surface, items, collected):
         if item["name"] not in collected:
             surface.blit(item["img"], item["rect"])
 
+
+start_round
 
 running = True
 while running:
