@@ -161,8 +161,8 @@ while running:
                             collected_ingredients.append(item["name"])
                             feedback_text = f"You got the {item[ "name"]}."
                             if len(collected_ingredients) == len(needed_ingredients):
-                                game_stage = "done"
-                                feedback_text = f"Now lets bake the {custom_order}!"
+                                game_stage = "baking"
+                                feedback_text = f"Baking {custom_order} in progress..."
                         else:
                             feedback_text = f"You don't need {item['name'].replace('_', ' ')} for a {custom_order}."
 
