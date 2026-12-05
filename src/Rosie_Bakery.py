@@ -43,10 +43,6 @@ all_ingredients = [
 baked_images = {item: load_scaled(f"{item}_baked.png", (350, 350)) for item in baked_items}
 
 
-
-
-
-
 bake_start_time = 0
 bake_duration = 4000
 show_dialog = True
@@ -123,7 +119,7 @@ def draw_pantry_items(surface, items, collected):
             surface.blit(item["img"], item["rect"])
 
 
-start_round
+start_round()
 
 running = True
 while running:
@@ -169,7 +165,9 @@ while running:
                                 feedback_text = f"Baking {custom_order} in progress..."
                         else:
                             feedback_text = f"You don't need {item['name'].replace('_', ' ')} for a {custom_order}."
-        
+                            
+              elif game_stage == "done":
+                start_round()
 
 
     if selected_recipe is not None and fade_alpha > 0:
