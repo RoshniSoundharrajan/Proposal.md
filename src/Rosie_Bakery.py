@@ -14,12 +14,15 @@ border_color = (255, 255, 255)
 text_color = (255, 255, 255)
 font = pygame.font.Font(None, 50)
 
-bakery = pygame.image.load("Bakery.png").convert()
-bakery = pygame.transform.scale(bakery, (1920, 1080))
-pantry = pygame.image.load("Pantry.png").convert()
-pantry = pygame.transform.scale(pantry, (1920, 1080))
-player = pygame.image.load("player.png").convert_alpha()
-player = pygame.transform.scale(player, (500, 800))
+def load_scaled(filename, size, alpha=True):
+    img = pygame.image.load(filename)
+    img = img.convert_alpha() if alpha else img.convert()
+    return pygame.transform.scale(img, size)
+
+
+bakery = load_scaled("Bakery.png", (1920, 1080), alpha=False)
+pantry = load_scaled("Pantry.png", (1920, 1080), alpha=False)
+player = load_scaled("player.png", (500, 800))
 player_pos = (710, 140)
 
 
