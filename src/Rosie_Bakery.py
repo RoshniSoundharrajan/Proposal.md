@@ -90,14 +90,16 @@ def start_round():
         f"{player_name}: I'll need to pick the right recipe!",
     ]
 
-dialog_rect = pygame.Rect(360, 760, 1200, 200)
-current_line = 0
+
+    current_line = 0
+    current_bg = bakery
+    feedback_text = "Click the correct recipe."
+    selected_recipe = None
+    fade_alpha = 255
+    game_stage = "dialog"
+
 show_dialog = True
-current_bg = bakery
-feedback_text = "Click the correct recipe."
-selected_recipe = None
-fade_alpha = 255
-game_stage = "dialog"
+dialog_rect = pygame.Rect(360, 760, 1200, 200)
 
 
 def draw_dialog_box(surface, text):
