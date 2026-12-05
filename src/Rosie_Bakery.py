@@ -188,6 +188,13 @@ while running:
             draw_pantry_items(screen, pantry_items, collected_ingredients)
         draw_dialog_box(screen, feedback_text)
 
+
+    if game_stage == "baking":
+        if pygame.time.get_ticks() - bake_start_time >= bake_duration:
+            game_stage = "done"
+            current_bg = bakery
+            feedback_text = f"Here's your {custom_order}!"
+
     elif game_stage == "done":
         draw_dialog_box(screen, feedback_text)
 
