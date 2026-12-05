@@ -74,6 +74,9 @@ for item in baked_items:
     img = pygame.image.load(f"{item}._baked.png").convert_alpha()
     baked_images[item] = pygame.transform.scale(img, (350, 350))
 
+bake_start_time = 0
+bake_duration = 4000
+
 
 game_stage = "dialog"
 dialog_lines = [
