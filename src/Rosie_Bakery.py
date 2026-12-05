@@ -32,42 +32,15 @@ ingredients = {
     "croissant": ["flour", "butter", "yeast", "milk"],    
 }
 
-custom_order = random.choice(baked_items)
-
-needed_ingredients = ingredients[custom_order]
-collected_ingredients = []
-
-
-recipe_cards = []
-for index, item in enumerate(baked_items):
-    recipe_img = pygame.image.load(f"{item}_recipe.png").convert_alpha()
-    scaled_img = pygame.transform.scale(recipe_img, (260, 260))
-    x_pos = 260 + (index * 360)
-    recipe_cards.append({
-        "name": item,
-        "img": scaled_img,
-        "rect": pygame.Rect(x_pos, 320, 280, 280),
-    })
-
-
 all_ingredients = [
     "flour", "sugar", "butter", "eggs", "milk",
     "cocoa powder", "chocolate chips","yeast"
 ]
 
-pantry_items = []
-for index, ingredient_name in enumerate(all_ingredients):
-    ingredient_img = pygame.image.load(f"{ingredient_name}.png").convert_alpha()
-    ingredient_scale = pygame.transform.scale(ingredient_img, (200, 200))
-    col = index % 4
-    row = index // 4
-    x_pos = 520 + (col * 260)
-    y_pos = 220 + (row * 260)
-    pantry_items.append({
-        "name": ingredient_name,
-        "img": ingredient_scale,
-        "rect": pygame.Rect(x_pos, y_pos, 200, 200)
-    })
+needed_ingredients = ingredients[custom_order]
+collected_ingredients = []
+
+custom_order = random.choice(baked_items)
 
 baked_images = {}
 for item in baked_items:
@@ -78,17 +51,32 @@ bake_start_time = 0
 bake_duration = 4000
 
 
-game_stage = "dialog"
-dialog_lines = [
-    f"{player_name}: Hello! Welcome to Rosie's Bakery! What can I get you"
-    " today?", 
-    f"Customer: Hi! I want to order a {custom_order}", 
-    f"{player_name}: Coming right up!",
-    { "text": f"({player_name} heads into the pantry to gather ingredients)",
-     "bg": pantry,
-    },
-    f"{player_name}: I'll need to pick the right recipe!",
-]
+
+def start_round():
+    global custom_order, needed_ingredients, recipe_cards, pantry_items
+    global dialog_lines, current_line, current_bg, feedback_text
+    global selected_recipe, fade_alpha, game_stage
+
+    custom_order = random.choice(baked_items)
+    needed_ingredients = set(ingredients[custom_order])
+
+    recipe_cards = [
+        {
+            "name": item,
+            "img": load_scaled(f"{item}_recipe.png", (260, 260)),
+            "rect": pygame.Rect(260 + i * 360, 320, 280, 280),
+        }
+        for i, item in enumerate(baked_items)
+    ]
+
+    pantry_items = [
+        {
+            "name": name,
+            "img": load_scaled(f"{name}.png", (200, 200)),
+            "rect": pygame.Rect(520 + (i % 4) * 260, 220 + (i // 4) * 260, 200, 200),
+        }
+        for i, name in enumerate(all_ingredients)
+    ]
 
 dialog_rect = pygame.Rect(360, 760, 1200, 200)
 current_line = 0
@@ -97,6 +85,7 @@ current_bg = bakery
 feedback_text = "Click the correct recipe."
 selected_recipe = None
 fade_alpha = 255
+game_stage = "dialog"
 
 
 def draw_dialog_box(surface, text):
