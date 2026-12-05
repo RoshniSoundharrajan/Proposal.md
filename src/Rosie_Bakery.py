@@ -158,15 +158,8 @@ while running:
                         else:
                             feedback_text = f"You don't need {item['name'].replace('_', ' ')} for a {custom_order}."
 
-
-
     if selected_recipe is not None and fade_alpha > 0:
         fade_alpha = max(0, fade_alpha - 15)
-
-
-
- 
-
 
     screen.blit(current_bg, (0,0))
     if current_bg == bakery:
@@ -186,8 +179,6 @@ while running:
         if fade_alpha == 0:
             draw_pantry_items(screen, pantry_items, collected_ingredients)
         draw_dialog_box(screen, feedback_text)
-
-
 
     elif game_stage == "done":
         draw_dialog_box(screen, feedback_text)
