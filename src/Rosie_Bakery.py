@@ -195,10 +195,15 @@ while running:
         draw_dialog_box(screen, feedback_text)
 
 
-
+     elif game_stage == "baking":
+        draw_dialog_box(screen, feedback_text)
 
     elif game_stage == "done":
+        treat_img = baked_images[custom_order]
+        treat_rect = treat_img.get_rect(center=(960, 480))
+        screen.blit(treat_img, treat_rect)
         draw_dialog_box(screen, feedback_text)
+
 
 
     pygame.display.flip()
