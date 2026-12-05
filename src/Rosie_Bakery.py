@@ -71,7 +71,7 @@ for index, ingredient_name in enumerate(all_ingredients):
 
 baked_images = {}
 for item in baked_items:
-    img = pygame.image.load(f"{item}._baked.png").convert_alpha()
+    img = pygame.image.load(f"{item}_baked.png").convert_alpha()
     baked_images[item] = pygame.transform.scale(img, (350, 350))
 
 bake_start_time = 0
@@ -195,7 +195,7 @@ while running:
         draw_dialog_box(screen, feedback_text)
 
 
-     elif game_stage == "baking":
+    elif game_stage == "baking":
         draw_dialog_box(screen, feedback_text)
 
     elif game_stage == "done":
