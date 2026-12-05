@@ -69,6 +69,11 @@ for index, ingredient_name in enumerate(all_ingredients):
         "rect": pygame.Rect(x_pos, y_pos, 200, 200)
     })
 
+baked_images = {}
+for item in baked_items:
+    img = pygame.image.load(f"{item}._baked.png").convert_alpha()
+    baked_images[item] = pygame.transform.scale(img, (350, 350))
+
 
 game_stage = "dialog"
 dialog_lines = [
