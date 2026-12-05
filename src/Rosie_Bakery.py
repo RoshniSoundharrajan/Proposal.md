@@ -166,14 +166,18 @@ while running:
                         else:
                             feedback_text = f"You don't need {item['name'].replace('_', ' ')} for a {custom_order}."
         
-            elif game_stage == "baking":
-                 if pygame.time.get_ticks() - bake_start_time >= bake_duration:
-                     game_stage = "done"
-                     current_bg = bakery
-                     feedback_text = f"Here's your {custom_order}!"
+
 
     if selected_recipe is not None and fade_alpha > 0:
         fade_alpha = max(0, fade_alpha - 15)
+
+    if game_stage == "baking":
+        if pygame.time.get_ticks() - bake_start_time >= bake_duration:
+            game_stage = "done"
+            current_bg = bakery
+            feedback_text = f"Here's your {custom_order}!"
+
+
 
     screen.blit(current_bg, (0,0))
     if current_bg == bakery:
