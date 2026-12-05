@@ -40,29 +40,28 @@ all_ingredients = [
     "cocoa powder", "chocolate chips","yeast"
 ]
 
-
-
-custom_order = random.choice(baked_items)
-needed_ingredients = ingredients[custom_order]
-collected_ingredients = []
-
-baked_images = {}
-for item in baked_items:
-    img = pygame.image.load(f"{item}_baked.png").convert_alpha()
-    baked_images[item] = pygame.transform.scale(img, (350, 350))
+baked_images = {item: load_scaled(f"{item}_baked.png", (350, 350)) for item in baked_items}
 
 bake_start_time = 0
 bake_duration = 4000
 
 
 
+
+bake_start_time = 0
+bake_duration = 4000
+show_dialog = True
+dialog_rect = pygame.Rect(360, 760, 1200, 200)
+
+
 def start_round():
-    global custom_order, needed_ingredients, recipe_cards, pantry_items
+    global custom_order, needed_ingredients,collected_ingredients, recipe_cards, pantry_items
     global dialog_lines, current_line, current_bg, feedback_text
     global selected_recipe, fade_alpha, game_stage
 
     custom_order = random.choice(baked_items)
-    needed_ingredients = set(ingredients[custom_order])
+    needed_ingredients = ingredients[custom_order]
+    collected_ingredients = []
 
     recipe_cards = [
         {
@@ -101,8 +100,7 @@ def start_round():
     fade_alpha = 255
     game_stage = "dialog"
 
-show_dialog = True
-dialog_rect = pygame.Rect(360, 760, 1200, 200)
+
 
 
 def draw_dialog_box(surface, text):
