@@ -162,6 +162,7 @@ while running:
                             feedback_text = f"You got the {item[ "name"]}."
                             if len(collected_ingredients) == len(needed_ingredients):
                                 game_stage = "baking"
+                                bake_start_time = pygame.time.get_ticks()
                                 feedback_text = f"Baking {custom_order} in progress..."
                         else:
                             feedback_text = f"You don't need {item['name'].replace('_', ' ')} for a {custom_order}."
