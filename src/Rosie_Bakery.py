@@ -37,10 +37,11 @@ all_ingredients = [
     "cocoa powder", "chocolate chips","yeast"
 ]
 
-needed_ingredients = ingredients[custom_order]
-collected_ingredients = []
+
 
 custom_order = random.choice(baked_items)
+needed_ingredients = ingredients[custom_order]
+collected_ingredients = []
 
 baked_images = {}
 for item in baked_items:
