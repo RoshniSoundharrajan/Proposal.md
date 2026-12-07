@@ -1,5 +1,7 @@
-# Proposal.md
 # Title: Rosie's Bakery
+
+## Video Presentation URL
+https://youtu.be/tQRfX2tj81M
 
 ## Repository
 https://github.com/RoshniSoundharrajan/Proposal.md.git
@@ -10,37 +12,23 @@ This program will be a interactive game where customers will come into your bake
 
 ## Features
 - Feature 1: Taking customer orders
-	- You will input questions for the program, asking what the customer wants to order, how much of that product they want, and if they wanted to add on a different item. The customer will pick randomly from a list of the baked goods available.
+	- You will get to input what name you want for your character
+  you play as, and then take in customer orders. Customers orders are picked randomly from the menu list, which includes cookies, brownies, croissants, and muffins. 
    
-- Feature 2: Picking the ingredients
-	- You will ask the program to display an image of the ingredients available in the pantry. You will input a list of ingredients you will use, and the program will update how much of each ingredient is used up.
+- Feature 2: Picking the right recipe
+	- Once you recieve the customer's order, you have to look
+  through 4 recipes and pick the correct one that matches the order. If you click on the wrong recipe, the text box will 
+  let you know that its incorrect. If you pick the right recipe, the game moves onto the next stage.
    
-- Feature 3: Baking the goods
-	- The program will keep asking you what the next step of the recipe is, and you will keep inputting what ingredient to use in each step. The program is will stop asking for the next step once you input that the recipe is done. The user inputs will be stored. The program will then output art of the baked good that is defined to have those same user inputs. 
+- Feature 3: Picking the right ingredients
+	- The program fades out the other recipes except the correct one and moves the selected recipe to the top left corner. This is so that you can check back on it whenever you start collecting the ingredients. 8 images of ingredients will show up on the screen, and you have to pick the correct ones that are in the recipe. If you click on the wrong ingredient, the text box will tell you that the ingredient is not needed in the recipe. 
 
-## Challenges
-- I'll need to figure out how I can upload art or create the art in the program
-- I'll need to figure out how to update the amount of each ingredient separately in the list 
-- I'll need to figure out how the program will use the recipe steps that the user inputs to compare with define functions of the baked goods. 
+  - Feature 4: Displays Art of background and food
+    - As you move through the stages of the game, the background art changes as well. The program uses the image files to show drawn art of the recipes, the ingredients. Once you wait for the pastry to be baked after collecting ingredients, the final art image of the baked good pops up.
 
-## Outcomes
-Ideal Outcome:
-- I hope for the project to be able to accomplish most of the features. I also hope for the program to not run into too many issues of updating the inventory of ingredients or saving information of the user inputs of the recipes. 
+## Design Considerations
+- Since I was making a baking game, I wanted to make the atmosphere cute and comforting, so I mostly used pinks for the overall color scheme. Instead of using images online for the background and pastries, I decided to draw them out in my own style to fit the aesthetic.
 
-Minimal Viable Outcome:
-- I hope for the program to at least be able to output art of the ingredients that you plan to use. 
+## Future areas of Improvement
+- Next time, I want to get better at simplifying my code, and add more features for the baking stage. Instead of having the player wait for the art of the baked good to pop up, I want to have them actually measure and mix the ingredients together before baking. 
 
-## Milestones
-
-- Week 1
-  1. Create user inputs to take customer orders
-  2. Create a list of the menu and ingredients
-  3. Define recipe for each item on list
-
-- Week 2
-  1. Update the inventory of ingredients every time they are used
-  2. Create user inputs to follow a recipe and store them
-
-- Week N (Final)
-  1. Compare user inputs to defined recipes to output baked good
-  2. Create the art of the ingredients and baked goods that will output
