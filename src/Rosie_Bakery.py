@@ -40,7 +40,7 @@ all_ingredients = [
     "cocoa powder", "chocolate chips","yeast"
 ]
 
-baked_images = {item: load_scaled(f"{item}_baked.png", (350, 350)) for item in baked_items}
+baked_images = {item: load_scaled(f"{item}_baked.png", (600, 600)) for item in baked_items}
 
 
 bake_start_time = 0
@@ -165,8 +165,8 @@ while running:
                                 feedback_text = f"Baking {custom_order} in progress..."
                         else:
                             feedback_text = f"You don't need {item['name'].replace('_', ' ')} for a {custom_order}."
-                            
-              elif game_stage == "done":
+
+            elif game_stage == "done":
                 start_round()
 
 
