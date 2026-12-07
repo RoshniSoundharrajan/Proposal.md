@@ -1,33 +1,21 @@
 import random
+import pygame 
 import sys
 import textwrap
-import pygame
 
-# Constants (safe to keep at the top level)
-BOX_COLOR = (20, 20, 25)
-BORDER_COLOR = (255, 255, 255)
-TEXT_COLOR = (255, 255, 255)
-DIALOG_RECT = pygame.Rect(360, 760, 1200, 200)
-BAKE_DURATION = 4000
 
-BAKED_ITEMS = ["brownie", "cookie", "muffin", "croissant"]
-INGREDIENTS = {
-    "brownie": ["butter", "sugar", "eggs", "flour", "cocoa powder"],
-    "cookie": ["butter", "sugar", "flour", "chocolate chips"],
-    "muffin": ["flour", "sugar", "eggs", "chocolate chips", "milk"],
-    "croissant": ["flour", "butter", "yeast", "milk"],
-}
-ALL_INGREDIENTS = [
-    "flour",
-    "sugar",
-    "butter",
-    "eggs",
-    "milk",
-    "cocoa powder",
-    "chocolate chips",
-    "yeast",
-]
 
+def main():
+	player_name= input ("Choose your name: ")
+
+	pygame.init()
+	screen = pygame.display.set_mode((1920, 1080),  pygame.SCALED)
+	clock = pygame.time.Clock()
+
+box_color = (20, 20, 25)
+border_color = (255, 255, 255)
+text_color = (255, 255, 255)
+font = pygame.font.Font(None, 50)
 
 def load_scaled(filename, size, alpha=True):
     img = pygame.image.load(filename)
@@ -35,20 +23,42 @@ def load_scaled(filename, size, alpha=True):
     return pygame.transform.scale(img, size)
 
 
-def draw_dialog_box(screen, font, text):
-    pygame.draw.rect(screen, BOX_COLOR, DIALOG_RECT, border_radius=15)
-    pygame.draw.rect(screen, BORDER_COLOR, DIALOG_RECT, 4, border_radius=15)
-    wrapped = textwrap.wrap(text, width=55)
-    for i, line in enumerate(wrapped):
-        txt_surf = font.render(line, True, TEXT_COLOR)
-        screen.blit(
-            txt_surf, (DIALOG_RECT.x + 40, DIALOG_RECT.y + 35 + i * 50)
-        )
+bakery = load_scaled("Bakery.png", (1920, 1080), alpha=False)
+pantry = load_scaled("Pantry.png", (1920, 1080), alpha=False)
+player = load_scaled("player.png", (500, 800))
+player_pos = (710, 140)
 
 
-def start_round(player_name, bakery_bg):
-    custom_order = random.choice(BAKED_ITEMS)
-    needed_ingredients = INGREDIENTS[custom_order]
+baked_items = ["brownie", "cookie", "muffin", "croissant"]
+
+ingredients = {
+    "brownie": ["butter", "sugar", "eggs", "flour", "cocoa powder"],
+    "cookie":["butter", "sugar", "flour", "chocolate chips"],
+    "muffin": ["flour", "sugar", "eggs", "chocolate chips", "milk"],
+    "croissant": ["flour", "butter", "yeast", "milk"],    
+}
+
+all_ingredients = [
+    "flour", "sugar", "butter", "eggs", "milk",
+    "cocoa powder", "chocolate chips","yeast"
+]
+
+baked_images = {item: load_scaled(f"{item}_baked.png", (600, 600)) for item in baked_items}
+
+
+bake_start_time = 0
+bake_duration = 4000
+show_dialog = True
+dialog_rect = pygame.Rect(360, 760, 1200, 200)
+
+
+def start_round():
+    global custom_order, needed_ingredients,collected_ingredients, recipe_cards, pantry_items
+    global dialog_lines, current_line, current_bg, feedback_text
+    global selected_recipe, fade_alpha, game_stage
+
+    custom_order = random.choice(baked_items)
+    needed_ingredients = ingredients[custom_order]
     collected_ingredients = []
 
     recipe_cards = [
@@ -57,183 +67,159 @@ def start_round(player_name, bakery_bg):
             "img": load_scaled(f"{item}_recipe.png", (260, 260)),
             "rect": pygame.Rect(260 + i * 360, 320, 280, 280),
         }
-        for i, item in enumerate(BAKED_ITEMS)
+        for i, item in enumerate(baked_items)
     ]
 
     pantry_items = [
         {
             "name": name,
-            "img": load_scaled(f"{name}.png", (180, 180)),
-            "rect": pygame.Rect(
-                320 + (i % 4) * 340, 240 + (i // 4) * 280, 180, 180
-            ),
+            "img": load_scaled(f"{name}.png", (200, 200)),
+            "rect": pygame.Rect(520 + (i % 4) * 260, 220 + (i // 4) * 260, 200, 200),
         }
-        for i, name in enumerate(ALL_INGREDIENTS)
+        for i, name in enumerate(all_ingredients)
     ]
 
     dialog_lines = [
-        f"Welcome to the bakery, {player_name}!",
-        f"A customer just ordered a {custom_order}.",
-        "Click the matching recipe card to get started!",
+        f"{player_name}: Hello! Welcome to Rosie's Bakery! What can I get you today?",
+        f"Customer: Hi! I want to order a {custom_order}",
+        f"{player_name}: Coming right up!",
+        {
+            "text": f"({player_name} heads into the pantry to gather ingredients)",
+            "bg": pantry,
+        },
+        f"{player_name}: I'll need to pick the right recipe!",
     ]
 
-    # Return the round state as a dictionary instead of using globals
-    return {
-        "custom_order": custom_order,
-        "needed_ingredients": needed_ingredients,
-        "collected_ingredients": collected_ingredients,
-        "recipe_cards": recipe_cards,
-        "pantry_items": pantry_items,
-        "dialog_lines": dialog_lines,
-        "current_line": 0,
-        "current_bg": bakery_bg,
-        "feedback_text": "",
-        "selected_recipe": None,
-        "game_stage": "dialog",
-    }
+
+    current_line = 0
+    current_bg = bakery
+    feedback_text = "Click the correct recipe."
+    selected_recipe = None
+    fade_alpha = 255
+    game_stage = "dialog"
 
 
-def main():
-    player_name = input("Choose your name: ")
+def draw_dialog_box(surface, text):
+    pygame.draw.rect(surface, box_color, dialog_rect, border_radius = 10)
+    pygame.draw.rect(surface, border_color, dialog_rect, width = 3, border_radius = 10)
+    lines = textwrap.wrap(text, width=70)
 
-    pygame.init()
-    screen = pygame.display.set_mode((1920, 1080), pygame.SCALED)
-    pygame.display.set_caption("Bakery Game")
-    clock = pygame.time.Clock()
-    font = pygame.font.Font(None, 50)
+    for i, line in enumerate(lines):
+        text_surface = font.render(line, True, text_color)
+        surface.blit(text_surface, (dialog_rect.x + 25, dialog_rect.y + 25 + (i * 45)))
 
-    # Load Assets
-    bakery = load_scaled("Bakery.png", (1920, 1080), alpha=False)
-    pantry = load_scaled("Pantry.png", (1920, 1080), alpha=False)
-    player = load_scaled("player.png", (500, 800))
-    player_pos = (710, 140)
-    baked_images = {
-        item: load_scaled(f"{item}_baked.png", (600, 600))
-        for item in BAKED_ITEMS
-    }
+def draw_recipes(surface, cards, chosen_card, alpha):
+    for card in cards:
+        if chosen_card is None or card == chosen_card:
+            surface.blit(card["img"], card["rect"])
+        elif alpha > 0:
+            card["img"].set_alpha(alpha)
+            surface.blit(card["img"], card["rect"])
+    
+def draw_pantry_items(surface, items, collected):
+    for item in items:
+        if item["name"] not in collected:
+            surface.blit(item["img"], item["rect"])
 
-    bake_start_time = 0
-    state = start_round(player_name, bakery)
 
-    # Main Game Loop
-    running = True
-    while running:
-        mouse_pos = pygame.mouse.get_pos()
+start_round()
 
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                running = False
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
 
-            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                stage = state["game_stage"]
-
-                if stage == "dialog":
-                    state["current_line"] += 1
-                    if state["current_line"] >= len(state["dialog_lines"]):
-                        state["game_stage"] = "recipe"
-
-                elif stage == "recipe":
-                    for card in state["recipe_cards"]:
-                        if card["rect"].collidepoint(mouse_pos):
-                            if card["name"] == state["custom_order"]:
-                                state["selected_recipe"] = card["name"]
-                                state["current_bg"] = pantry
-                                state["feedback_text"] = (
-                                    f"Great! Now collect: {', '.join(state['needed_ingredients'])}"
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if game_stage =="dialog":
+                current_line += 1
+                if current_line < len(dialog_lines):
+                    line_data = dialog_lines[current_line]
+                    if isinstance(line_data, dict):
+                        current_bg = line_data["bg"]
+                else:
+                    game_stage = "pick_recipe"
+          
+            elif game_stage == "pick_recipe":
+                for card in recipe_cards:
+                    if card["rect"].collidepoint(event.pos):
+                        if card["name"] == custom_order:
+                            selected_recipe = card
+                            selected_recipe["rect"].topleft = (200, 150)
+                            items_list = ", ".join(ingredients[custom_order])
+                            game_stage = "gather_ingredients"
+                            feedback_text = (
+                                f"You picked the right recipe!"
+                                f" Get the: {items_list}"
                                 )
-                                state["game_stage"] = "pantry"
-                            else:
-                                state["feedback_text"] = (
-                                    f"Wrong recipe! The customer wants a {state['custom_order']}."
-                                )
+                        else:
+                            feedback_text = (
+                                f"Wrong recipe. Try again."
+                            )
+            elif game_stage == "gather_ingredients":
+                for item in pantry_items:
+                    if item["rect"].collidepoint(event.pos) and item["name"] not in collected_ingredients:
+                        if item["name"] in needed_ingredients:
+                            collected_ingredients.append(item["name"])
+                            feedback_text = f"You got the {item[ "name"]}."
+                            if len(collected_ingredients) == len(needed_ingredients):
+                                game_stage = "baking"
+                                bake_start_time = pygame.time.get_ticks()
+                                feedback_text = f"Baking {custom_order} in progress..."
+                        else:
+                            feedback_text = f"You don't need {item['name'].replace('_', ' ')} for a {custom_order}."
 
-                elif stage == "pantry":
-                    for item in state["pantry_items"]:
-                        if item["rect"].collidepoint(mouse_pos):
-                            name = item["name"]
-                            if (
-                                name in state["needed_ingredients"]
-                                and name not in state["collected_ingredients"]
-                            ):
-                                state["collected_ingredients"].append(name)
-                                count = len(state["collected_ingredients"])
-                                total = len(state["needed_ingredients"])
-                                state["feedback_text"] = (
-                                    f"Added {name}! ({count}/{total})"
-                                )
-
-                                if count == total:
-                                    state["current_bg"] = bakery
-                                    bake_start_time = pygame.time.get_ticks()
-                                    state["game_stage"] = "baking"
-                            elif name in state["collected_ingredients"]:
-                                state["feedback_text"] = (
-                                    f"You already grabbed {name}!"
-                                )
-                            else:
-                                state["feedback_text"] = (
-                                    f"{name.capitalize()} isn't in this recipe!"
-                                )
-
-                elif stage == "done":
-                    state = start_round(player_name, bakery)
-
-        # Drawing
-        screen.blit(state["current_bg"], (0, 0))
-        stage = state["game_stage"]
-
-        if stage == "dialog":
-            screen.blit(player, player_pos)
-            draw_dialog_box(
-                screen, font, state["dialog_lines"][state["current_line"]]
-            )
-
-        elif stage == "recipe":
-            for card in state["recipe_cards"]:
-                pygame.draw.rect(
-                    screen, BOX_COLOR, card["rect"], border_radius=12
-                )
-                pygame.draw.rect(
-                    screen, BORDER_COLOR, card["rect"], 3, border_radius=12
-                )
-                screen.blit(
-                    card["img"], (card["rect"].x + 10, card["rect"].y + 10)
-                )
-            if state["feedback_text"]:
-                draw_dialog_box(screen, font, state["feedback_text"])
-
-        elif stage == "pantry":
-            for item in state["pantry_items"]:
-                if item["name"] not in state["collected_ingredients"]:
-                    screen.blit(item["img"], item["rect"].topleft)
-            draw_dialog_box(screen, font, state["feedback_text"])
-
-        elif stage == "baking":
-            elapsed = pygame.time.get_ticks() - bake_start_time
-            draw_dialog_box(
-                screen, font, f"Baking your {state['custom_order']}..."
-            )
-            if elapsed >= BAKE_DURATION:
-                state["game_stage"] = "done"
-
-        elif stage == "done":
-            screen.blit(baked_images[state["custom_order"]], (660, 150))
-            draw_dialog_box(
-                screen,
-                font,
-                f"Your {state['custom_order']} is ready! Click anywhere to play again.",
-            )
-
-        pygame.display.flip()
-        clock.tick(60)
-
-    pygame.quit()
-    sys.exit()
+            elif game_stage == "done":
+                start_round()
 
 
-if __name__ == "__main__":
-    main()
+    if selected_recipe is not None and fade_alpha > 0:
+        fade_alpha = max(0, fade_alpha - 15)
 
+    if game_stage == "baking":
+        if pygame.time.get_ticks() - bake_start_time >= bake_duration:
+            game_stage = "done"
+            current_bg = bakery
+            feedback_text = f"Here's your {custom_order}!"
+
+
+
+    screen.blit(current_bg, (0,0))
+    if current_bg == bakery:
+        screen.blit(player, player_pos)
+
+    if game_stage == "dialog":
+        line_data = dialog_lines[current_line]
+        text_to_show = line_data["text"] if isinstance(line_data, dict) else line_data
+        draw_dialog_box(screen, text_to_show)
+
+    elif game_stage == "pick_recipe":
+        draw_recipes(screen, recipe_cards, selected_recipe, fade_alpha)
+        draw_dialog_box(screen, feedback_text)
+
+    elif game_stage == "gather_ingredients":  
+        draw_recipes(screen, recipe_cards, selected_recipe, fade_alpha)
+        if fade_alpha == 0:
+            draw_pantry_items(screen, pantry_items, collected_ingredients)
+        draw_dialog_box(screen, feedback_text)
+
+
+    elif game_stage == "baking":
+        draw_dialog_box(screen, feedback_text)
+
+    elif game_stage == "done":
+        treat_img = baked_images[custom_order]
+        treat_rect = treat_img.get_rect(center=(960, 480))
+        screen.blit(treat_img, treat_rect)
+        draw_dialog_box(screen, feedback_text)
+
+
+
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
+sys.exit()
 
 
 
