@@ -118,6 +118,9 @@ def draw_pantry_items(surface, items, collected):
             surface.blit(item["img"], item["rect"])
 
 def main(): 
+    global custom_order, needed_ingredients,collected_ingredients, recipe_cards, pantry_items
+    global dialog_lines, current_line, current_bg, feedback_text
+    global selected_recipe, fade_alpha, game_stage
     start_round()
 
     running = True
