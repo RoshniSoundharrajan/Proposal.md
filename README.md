@@ -1,9 +1,9 @@
 # Title: Rosie's Bakery
 
-## Video Presentation URL
-https://youtu.be/tQRfX2tj81M
+## Demo
+Demo Video:https://youtu.be/tQRfX2tj81M
 
-## Repository
+## GitHub Respository
 https://github.com/RoshniSoundharrajan/Proposal.md.git
 
 ## Description
